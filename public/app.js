@@ -118,6 +118,9 @@ const I18N = {
     checkout: 'להשלמת הזמנה',
 
 
+potNote: 'שימו לב: המראה והצבע של העציץ עשויים להיות שונים מהתמונה בהתאם למלאי הזמין.',
+
+
 
     checkoutEyebrow: 'השלמת הזמנה',
 
@@ -475,6 +478,7 @@ const I18N = {
 
     from: 'From ',
 
+    potNote: 'Please note: the style and color of the pot may differ from the photo depending on availability.',
     addToCart: 'Add to cart',
 
     inCart: 'In cart',
@@ -842,6 +846,7 @@ const I18N = {
 
     pickupOption: 'Самовывоз',
 
+    potNote: 'Обратите внимание: внешний вид и цвет горшка могут отличаться от представленного на фото в зависимости от наличия.',
     pickupFree: 'Бесплатно',
 
     pickupAddressTitle: 'Адрес самовывоза',
@@ -904,6 +909,8 @@ const I18N = {
     navContact: 'Контакти',
     cartShort: 'Кошик',
     order: 'Замовити',
+
+    potNote: 'Зверніть увагу: вигляд і колір горщика можуть відрізнятися від фото залежно від наявності.',
 
     heroEyebrow: 'FLORAL STUDIO · ISRAEL',
     heroTitle: 'Квіти для прекрасних моментів.',
@@ -1190,6 +1197,8 @@ const I18N = {
 
     addressLabel: 'Adresse *',
 
+
+    potNote: 'Veuillez noter : le style et la couleur du pot peuvent différer de la photo selon les disponibilités.',
     cityPlaceholder: 'Tel Aviv',
 
     addressPlaceholder: 'Rue, numéro, appartement',
@@ -1377,6 +1386,10 @@ const CATEGORY_KEYS = {
   love: 'bouquetCategory',
   event: 'bouquetCategory'
 };
+
+
+const productPotNote =
+  document.querySelector('#productPotNote');
 
 
 
@@ -3564,6 +3577,12 @@ function openProductModal(id) {
 
 
   const product = localizedProduct(raw);
+
+
+  if (productPotNote) {
+  productPotNote.hidden =
+    product.category !== 'potted';
+}
 
 
 

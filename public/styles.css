@@ -4613,3 +4613,14 @@ html[dir="rtl"] #productModalPrice {
   margin-top: 10px;
   opacity: .72;
 }
+
+
+.product-pot-note {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #f5f1ed;
+  color: #74695f;
+  font-size: 10px;
+  line-height: 1.6;
+}
