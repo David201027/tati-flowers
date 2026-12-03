@@ -166,7 +166,7 @@
 
 
 
-    <a class="logo" href="#" dir="ltr">TATI <span>flowers</span></a>
+    <a class="logo" href="/he/" dir="ltr">TATI <span>flowers</span></a>
 
 
 
@@ -192,7 +192,7 @@
           <a href="#catalog" data-category-link="mono" data-i18n="monoCategory">זרים מפרח אחד</a>
           <a href="#catalog" data-category-link="composition" data-i18n="composition">סידורים</a>
           <a href="#catalog" data-category-link="potted" data-i18n="pottedCategory">עציצים</a>
-          <a href="#catalog" data-category-link="home" data-i18n="homeCategory">עיצוב ומתנות לבית</a>
+          <a href="#catalog" data-category-link="home" data-i18n="homeCategory">אגרטלים וכלי שתילה</a>
           <a href="#catalog" data-category-link="gift" data-i18n="gift">מתנות</a>
           <a href="#catalog" data-category-link="wedding" data-i18n="wedding">חתונות</a>
         </div>
@@ -315,10 +315,6 @@
 
 
 
-      <div class="hero-shade"></div>
-
-
-
       <div class="hero-copy">
 
 
@@ -391,7 +387,11 @@
 
 
 
-      <div class="categories" aria-label="קטגוריות"></div>
+      <div class="catalog-navigation" id="catalogNavigation" hidden>
+        <a class="catalog-back" id="catalogBack" href="#catalog"><span aria-hidden="true">←</span> <span data-i18n="backCategories">כל הקטגוריות</span></a>
+        <div class="catalog-breadcrumb"><span data-i18n="navCatalog">קטלוג</span> / <span id="catalogCurrent"></span></div>
+      </div>
+      <div class="categories category-grid" aria-label="קטגוריות"></div>
 
 
 
@@ -771,7 +771,7 @@
 
 
 
-    <a class="logo" href="#" dir="ltr">TATI <span>flowers</span></a>
+    <a class="logo" href="/he/" dir="ltr">TATI <span>flowers</span></a>
 
 
 
@@ -1237,7 +1237,11 @@
 
 
 
-        <img id="productModalImage" src="" alt="">
+        <img id="productModalImage" alt="" draggable="false">
+        <button class="gallery-arrow gallery-prev" id="galleryPrev" type="button" aria-label="Previous photo" hidden>‹</button>
+        <button class="gallery-arrow gallery-next" id="galleryNext" type="button" aria-label="Next photo" hidden>›</button>
+        <div class="gallery-dots" id="galleryDots" hidden></div>
+        <span class="gallery-count" id="galleryCount" aria-live="polite" hidden></span>
 
 
 
@@ -1262,10 +1266,11 @@
 
 
         <p id="productModalDescription"></p>
+        <p class="product-pot-note" id="productPotNote" data-i18n="potNote" hidden></p>
 
 
 
-        <p class="product-availability-note" data-i18n="availabilityNote">
+        <p class="product-availability-note" id="productAvailabilityNote" data-i18n="availabilityNote">
 
           Состав букета может незначительно отличаться в зависимости от сезонного наличия цветов.
 

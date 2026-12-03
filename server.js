@@ -213,6 +213,9 @@ function sanitizeProduct(row = {}) {
     descriptionFr: cleanText(row['description-fr'] ?? row.description_fr, 260),
 
     image: cleanText(imageValue, 1200),
+    images: [imageValue, ...[2, 3, 4, 5].map(n => row[`photo-${n}`])]
+      .map(value => cleanText(value, 1200)).filter(Boolean),
+    categoryImage: cleanText(row['category-photo'], 1200),
 
     active: parseSheetBoolean(activeValue, true),
 
@@ -3008,7 +3011,8 @@ const SITE_META = {
 
 async function sendLocalizedIndex(
   res,
-  lang
+  lang,
+  category = null
 ) {
   const meta =
     SITE_META[lang] ||
@@ -3020,7 +3024,7 @@ async function sendLocalizedIndex(
       : 'ltr';
 
   const localizedUrl =
-    `${PUBLIC_BASE_URL}/${lang}/`;
+    `${PUBLIC_BASE_URL}/${lang}/${category ? `catalog/${category}/` : ""}`;
 
   let page =
     await fs.readFile(
@@ -3062,11 +3066,22 @@ async function sendLocalizedIndex(
       `<meta property="og:url" content="${localizedUrl}">`
     );
 
+  if (category) {
+    page = page.replace(/(<link\s+rel="alternate"\s+hreflang="(?:he|en|ru|uk|fr|x-default)"\s+href=")([^"]+)("\s*\/?>)/gi,
+      (_, prefix, url, suffix) => `${prefix}${url.replace(/\/$/, '')}/catalog/${category}/${suffix}`);
+  }
   res.type('html').send(page);
 }
 
 app.get('/', (_req, res) => {
   res.redirect(302, '/he/');
+});
+
+app.get('/:lang/catalog/:category/', async (req, res, next) => {
+  const { lang, category } = req.params;
+  if (!SITE_LANGUAGES.includes(lang) || !['bouquet','mono','composition','potted','home','gift','wedding','all'].includes(category)) return next();
+  try { await sendLocalizedIndex(res, lang, category); }
+  catch (error) { console.error('Localized catalog error:', error); res.status(500).send('Page unavailable'); }
 });
 
 app.get('/:lang/', async (req, res, next) => {

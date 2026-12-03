@@ -159,7 +159,8 @@ const I18N = {
     bouquetCategory: 'זרים',
     monoCategory: 'זרים מפרח אחד',
     pottedCategory: 'עציצים',
-    homeCategory: 'עיצוב ומתנות לבית',
+
+    homeCategory: "אגרטלים וכלי שתילה",
 
     everyday: 'ליום-יום',
 
@@ -185,7 +186,7 @@ const I18N = {
 
     defaultDescription: 'זר עונתי שנשזר בעבודת יד.',
 
-    categoryEmpty: 'אין עדיין זרים בקטגוריה הזו.',
+    categoryEmpty: "אין כרגע מוצרים בקטגוריה זו.",
 
     catalogUpdating: 'הקטלוג מתעדכן',
 
@@ -301,6 +302,18 @@ const I18N = {
 
     noSlots: 'אין זמנים זמינים לתאריך הזה',
 
+
+    backCategories: "כל הקטגוריות",
+
+    allProducts: "כל המוצרים",
+
+    galleryPrevious: "התמונה הקודמת",
+
+    galleryNext: "התמונה הבאה",
+
+    galleryPhoto: "תמונה",
+
+    potNote: "שימו לב: המראה והצבע של כלי השתילה עשויים להיות שונים מהתמונה בהתאם למלאי.",
   },
 
 
@@ -456,7 +469,8 @@ const I18N = {
     bouquetCategory: 'Bouquets',
     monoCategory: 'Mono Bouquets',
     pottedCategory: 'Potted Plants',
-    homeCategory: 'Home & Decor',
+
+    homeCategory: "Vases & Planters",
 
     everyday: 'Everyday',
 
@@ -482,7 +496,7 @@ const I18N = {
 
     defaultDescription: 'A seasonal bouquet, handcrafted with care.',
 
-    categoryEmpty: 'There are no bouquets in this category yet.',
+    categoryEmpty: "There are no products in this category yet.",
 
     catalogUpdating: 'Catalog is updating',
 
@@ -596,6 +610,18 @@ const I18N = {
 
     noSlots: 'No available times for this date',
 
+
+    backCategories: "All categories",
+
+    allProducts: "All products",
+
+    galleryPrevious: "Previous photo",
+
+    galleryNext: "Next photo",
+
+    galleryPhoto: "Photo",
+
+    potNote: "Please note: the style and color of the pot may differ from the photo depending on availability.",
   },
 
 
@@ -751,7 +777,8 @@ const I18N = {
     bouquetCategory: 'Букеты',
     monoCategory: 'Монобукеты',
     pottedCategory: 'Вазоны',
-    homeCategory: 'Для дома и декора',
+
+    homeCategory: "Вазы и кашпо",
 
     everyday: 'На каждый день',
 
@@ -777,7 +804,7 @@ const I18N = {
 
     defaultDescription: 'Сезонный букет, собранный вручную.',
 
-    categoryEmpty: 'В этой категории пока нет букетов.',
+    categoryEmpty: "В этой категории пока нет товаров.",
 
     catalogUpdating: 'Каталог обновляется',
 
@@ -892,6 +919,18 @@ const I18N = {
 
     noSlots: 'На эту дату нет доступного времени',
 
+
+    backCategories: "Все категории",
+
+    allProducts: "Все товары",
+
+    galleryPrevious: "Предыдущее фото",
+
+    galleryNext: "Следующее фото",
+
+    galleryPhoto: "Фото",
+
+    potNote: "Обратите внимание: внешний вид и цвет горшка могут отличаться от фото в зависимости от наличия.",
   },
 
 
@@ -970,7 +1009,8 @@ const I18N = {
     bouquetCategory: 'Букети',
     monoCategory: 'Монобукети',
     pottedCategory: 'Рослини в горщиках',
-    homeCategory: 'Для дому та декору',
+
+    homeCategory: "Вази та кашпо",
     everyday: 'На кожен день',
     love: 'Кохання',
     event: 'Події',
@@ -983,7 +1023,8 @@ const I18N = {
     addToCart: 'До кошика',
     inCart: 'У кошику',
     defaultDescription: 'Сезонний букет, створений вручну.',
-    categoryEmpty: 'У цій категорії поки немає букетів.',
+
+    categoryEmpty: "У цій категорії поки немає товарів.",
     catalogUpdating: 'Каталог оновлюється',
     catalogLoading: 'Завантажуємо актуальні букети з Google Sheets…',
 
@@ -1062,6 +1103,18 @@ const I18N = {
 
     chooseCity: 'Оберіть місто',
 
+
+    backCategories: "Усі категорії",
+
+    allProducts: "Усі товари",
+
+    galleryPrevious: "Попереднє фото",
+
+    galleryNext: "Наступне фото",
+
+    galleryPhoto: "Фото",
+
+    potNote: "Зверніть увагу: вигляд і колір горщика можуть відрізнятися від фото залежно від наявності.",
   },
 
 
@@ -1217,7 +1270,8 @@ const I18N = {
     bouquetCategory: 'Bouquets',
     monoCategory: 'Mono-bouquets',
     pottedCategory: 'Plantes en pot',
-    homeCategory: 'Maison & décoration',
+
+    homeCategory: "Vases et cache-pots",
 
     everyday: 'Tous les jours',
 
@@ -1243,7 +1297,7 @@ const I18N = {
 
     defaultDescription: 'Bouquet de saison réalisé à la main.',
 
-    categoryEmpty: 'Il n’y a pas encore de bouquets dans cette catégorie.',
+    categoryEmpty: "Il n’y a pas encore de produits dans cette catégorie.",
 
     catalogUpdating: 'Mise à jour du catalogue',
 
@@ -1359,6 +1413,18 @@ const I18N = {
 
     noSlots: 'Aucun créneau disponible pour cette date',
 
+
+    backCategories: "Toutes les catégories",
+
+    allProducts: "Tous les produits",
+
+    galleryPrevious: "Photo précédente",
+
+    galleryNext: "Photo suivante",
+
+    galleryPhoto: "Photo",
+
+    potNote: "Veuillez noter : le style et la couleur du pot peuvent différer de la photo selon les disponibilités.",
   }
 
 };
@@ -1421,6 +1487,44 @@ const BUILTIN_PRODUCT_TRANSLATIONS = {
 
 
 
+const CATALOG_CATEGORIES = ['bouquet','mono','composition','potted','home','gift','wedding'];
+
+function categoryFromPath() {
+  const parts = location.pathname.split('/').filter(Boolean);
+  return parts[1] === 'catalog' && [...CATALOG_CATEGORIES, 'all'].includes(parts[2]) ? parts[2] : null;
+}
+
+function catalogPath(lang, category) {
+  return `/${lang}/${category ? `catalog/${category}/` : ''}`;
+}
+
+function navigateCatalog(category, scroll = true) {
+  state.filter = category;
+  const path = catalogPath(state.lang, category);
+  if (location.pathname !== path) history.pushState({}, '', path + '#catalog');
+  updateCatalogLinks();
+  renderProducts();
+  if (scroll) document.querySelector('#catalog')?.scrollIntoView({behavior:'smooth', block:'start'});
+}
+
+function updateCatalogLinks() {
+  const path = catalogPath(state.lang, state.filter);
+  const base = location.origin;
+  document.querySelector('link[rel="canonical"]')?.setAttribute('href', base + path);
+  document.querySelector('meta[property="og:url"]')?.setAttribute('content', base + path);
+  document.querySelectorAll('link[hreflang]').forEach(link => {
+    const lang = link.hreflang === 'x-default' ? 'he' : link.hreflang;
+    link.href = base + catalogPath(lang, state.filter);
+  });
+  document.querySelectorAll('[data-category-link]').forEach(link => {
+    const cat = link.dataset.categoryLink;
+    link.href = catalogPath(state.lang, cat === 'all' ? 'all' : cat) + '#catalog';
+  });
+  document.querySelectorAll('a.logo').forEach(link => { link.href = catalogPath(state.lang, null); });
+  const back = document.querySelector('#catalogBack');
+  if (back) back.href = catalogPath(state.lang, null) + '#catalog';
+}
+
 const savedCart = readStorage('tati-cart-v2', {});
 
 const savedLang = localStorage.getItem('tati-language');
@@ -1443,7 +1547,7 @@ const initialLang =
 
 const state = {
 
-  filter: 'all',
+  filter: categoryFromPath(),
 
   lang: initialLang,
 
@@ -2113,20 +2217,14 @@ function escapeHtml(value) {
 
 
 function safeImage(value) {
-
   const url = String(value || '').trim();
-
-
-
-  return /^https?:\/\//i.test(url)
-
-    ? url.replace(/['"()\\\\]/g, encodeURIComponent)
-
-    : '';
-
+  if (!/^https?:\/\//i.test(url) && !/^\/images\//i.test(url)) return '';
+  return url.replace(/['"()\\<>\s]/g, ch => encodeURIComponent(ch));
 }
 
-
+function getProductImages(product) {
+  return [...new Set([product.image, ...(Array.isArray(product.images) ? product.images : [])].map(safeImage).filter(Boolean))];
+}
 
 function localizedProduct(product) {
 
@@ -2438,7 +2536,7 @@ function applyLanguage() {
     document.querySelector('link[rel="canonical"]');
 
   const localizedUrl =
-    `https://tatiflowers.co.il/${state.lang}/`;
+    location.origin + catalogPath(state.lang, state.filter);
 
   if (canonical) {
     canonical.href = localizedUrl;
@@ -2472,7 +2570,7 @@ function setLanguage(lang) {
 
   saveState();
 
-  const newPath = `/${lang}/${location.hash || ''}`;
+  const newPath = catalogPath(lang, state.filter) + location.hash;
 
   history.pushState(
     {},
@@ -2486,65 +2584,33 @@ function setLanguage(lang) {
 
 
 function renderCategories() {
-
   if (!el.categories) return;
-
-
-
-  const availableCategories = new Set(
-    bouquets
-      .map(b => normalizeCategory(b.category))
-      .filter(Boolean)
-  );
-
-  const preferredOrder = [
-    'bouquet',
-    'mono',
-    'composition',
-    'potted',
-    'gift',
-    'wedding'
-  ];
-
-  const categories = preferredOrder.filter(category =>
-    availableCategories.has(category)
-  );
-
-
-
-  const valid =
-
-    state.filter === 'all' ||
-
-    categories.includes(state.filter);
-
-
-
-  if (!valid) {
-
-    state.filter = 'all';
-
-  }
-
-
-
-  el.categories.innerHTML = [
-
-    `<button data-filter="all" class="${state.filter === 'all' ? 'active' : ''}">${escapeHtml(t('all'))}</button>`,
-
-
-
-    ...categories.map(category =>
-
-      `<button data-filter="${escapeHtml(category)}" class="${state.filter === category ? 'active' : ''}">${escapeHtml(categoryLabel(category))}</button>`
-
-    )
-
-  ].join('');
-
+  const inside = state.filter !== null;
+  const nav = document.querySelector('#catalogNavigation');
+  const heading = document.querySelector('#catalog .section-head h2');
+  const intro = document.querySelector('#catalog .section-head > p:last-child');
+  const current = document.querySelector('#catalogCurrent');
+  const label = state.filter === 'all' ? t('allProducts') : categoryLabel(state.filter);
+  nav.hidden = !inside;
+  heading.textContent = inside ? label : t('findFlowers');
+  if (intro) intro.hidden = inside;
+  current.textContent = inside ? label : '';
+  el.categories.hidden = inside;
+  updateCatalogLinks();
+  if (inside) return;
+  const categories = CATALOG_CATEGORIES.filter(cat => bouquets.some(p => p.category === cat));
+  const cards = categories.map(cat => {
+    const items = bouquets.filter(p => p.category === cat);
+    const cover = items.map(p => safeImage(p.categoryImage)).find(Boolean)
+      || items.flatMap(p => getProductImages(p)).find(Boolean);
+    const title = categoryLabel(cat);
+    return `<a class="category-card" href="${catalogPath(state.lang,cat)}#catalog" data-filter="${cat}">
+      <div class="category-card-image">${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(title)}" loading="lazy">` : `<span>TATI flowers</span>`}</div>
+      <span class="category-card-title">${escapeHtml(title)}</span></a>`;
+  });
+  if (categories.length) cards.push(`<a class="catalog-all-link" href="${catalogPath(state.lang,'all')}#catalog" data-filter="all">${escapeHtml(t('allProducts'))} <span aria-hidden="true">→</span></a>`);
+  el.categories.innerHTML = cards.join('');
 }
-
-
 
 function productTemplate(raw) {
 
@@ -2576,7 +2642,7 @@ function productTemplate(raw) {
 
 
 
-  const image = safeImage(b.image);
+  const image = getProductImages(b)[0] || "";
 
 
 
@@ -2713,6 +2779,7 @@ function renderProducts(message = '') {
 
 
   if (message && !bouquets.length) {
+    el.products.hidden = false;
 
     el.products.innerHTML = `
 
@@ -2731,9 +2798,8 @@ function renderProducts(message = '') {
     return;
 
   }
-
-
-
+  el.products.hidden = state.filter === null;
+  if (state.filter === null) { el.products.innerHTML = ''; return; }
   const items = bouquets.filter(
 
     b =>
@@ -3357,33 +3423,24 @@ document
 
 
 
-el.categories?.addEventListener(
-
-  'click',
-
-  e => {
-
-    const button =
-
-      e.target.closest('[data-filter]');
-
-
-
-    if (!button) return;
-
-
-
-    state.filter =
-
-      button.dataset.filter;
-
-
-
-    renderProducts();
-
-  }
-
-);
+el.categories?.addEventListener('click', e => {
+  const link = e.target.closest('[data-filter]');
+  if (!link || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  navigateCatalog(link.dataset.filter);
+});
+document.querySelector('#catalogBack')?.addEventListener('click', e => {
+  if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  navigateCatalog(null);
+});
+window.addEventListener('popstate', () => {
+  const lang = location.pathname.split('/').filter(Boolean)[0];
+  if (I18N[lang]) state.lang = lang;
+  state.filter = categoryFromPath();
+  saveState();
+  applyLanguage();
+});
 
 
 
@@ -3515,6 +3572,61 @@ const productModalBackdrop = document.querySelector('#productModalBackdrop');
 const closeProductModal = document.querySelector('#closeProductModal');
 
 const productModalImage = document.querySelector('#productModalImage');
+const galleryPrev = document.querySelector('#galleryPrev');
+const galleryNext = document.querySelector('#galleryNext');
+const galleryDots = document.querySelector('#galleryDots');
+const galleryCount = document.querySelector('#galleryCount');
+let galleryImages = [];
+let galleryIndex = 0;
+let galleryName = '';
+let galleryTouch = null;
+
+function showGalleryPhoto(index) {
+  if (!galleryImages.length) {
+    productModalImage.removeAttribute('src');
+    productModalImage.hidden = true;
+  } else {
+    galleryIndex = (index + galleryImages.length) % galleryImages.length;
+    productModalImage.hidden = false;
+    productModalImage.src = galleryImages[galleryIndex];
+    productModalImage.alt = galleryName;
+  }
+  const multi = galleryImages.length > 1;
+  for (const control of [galleryPrev, galleryNext, galleryDots, galleryCount]) control.hidden = !multi;
+  galleryPrev.setAttribute('aria-label', t('galleryPrevious'));
+  galleryNext.setAttribute('aria-label', t('galleryNext'));
+  galleryCount.textContent = `${galleryIndex + 1} / ${galleryImages.length}`;
+  galleryDots.innerHTML = multi ? galleryImages.map((_, i) => `<button type="button" data-photo-index="${i}" aria-label="${escapeHtml(t('galleryPhoto'))} ${i+1}" aria-current="${i === galleryIndex}" class="${i === galleryIndex ? 'active' : ''}"></button>`).join('') : '';
+}
+function openGallery(product) {
+  galleryImages = getProductImages(product);
+  galleryName = product.displayName;
+  galleryIndex = 0;
+  showGalleryPhoto(0);
+}
+galleryPrev.addEventListener('click', () => showGalleryPhoto(galleryIndex - 1));
+galleryNext.addEventListener('click', () => showGalleryPhoto(galleryIndex + 1));
+galleryDots.addEventListener('click', e => {
+  const dot = e.target.closest('[data-photo-index]');
+  if (dot) showGalleryPhoto(Number(dot.dataset.photoIndex));
+});
+productModalImage.addEventListener('touchstart', e => {
+  galleryTouch = [e.changedTouches[0].clientX, e.changedTouches[0].clientY];
+}, {passive:true});
+productModalImage.addEventListener('touchend', e => {
+  if (!galleryTouch || galleryImages.length < 2) return;
+  const dx = e.changedTouches[0].clientX - galleryTouch[0];
+  const dy = e.changedTouches[0].clientY - galleryTouch[1];
+  galleryTouch = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) showGalleryPhoto(galleryIndex + (dx < 0 ? 1 : -1));
+}, {passive:true});
+document.addEventListener('keydown', e => {
+  if (!productModal.classList.contains('open') || galleryImages.length < 2 || e.target.matches('input,textarea,select')) return;
+  if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+    e.preventDefault(); showGalleryPhoto(galleryIndex + (e.key === 'ArrowRight' ? 1 : -1));
+  }
+});
+
 
 const productModalName = document.querySelector('#productModalName');
 
@@ -3576,9 +3688,9 @@ function openProductModal(id) {
 
 
 
-  productModalImage.src = safeImage(product.image);
-
-  productModalImage.alt = product.displayName;
+  openGallery(product);
+  document.querySelector('#productPotNote').hidden = product.category !== 'potted';
+  document.querySelector('#productAvailabilityNote').hidden = !['bouquet','mono','composition','wedding'].includes(product.category);
 
 
 
@@ -4282,9 +4394,7 @@ document
       const category =
         link.dataset.categoryLink || 'all';
 
-      state.filter = category;
-
-      renderProducts();
+      navigateCatalog(category);
 
       navCatalog?.classList.remove('open');
 
