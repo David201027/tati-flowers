@@ -216,6 +216,8 @@ function sanitizeProduct(row = {}) {
     images: [imageValue, ...[2, 3, 4, 5].map(n => row[`photo-${n}`])]
       .map(value => cleanText(value, 1200)).filter(Boolean),
     categoryImage: cleanText(row['category-photo'], 1200),
+    subcategory: cleanText(row.subcategory, 60).toLowerCase().replace(/[^a-z0-9_-]/g, ''),
+    subcategoryImage: cleanText(row['subcategory-photo'], 1200),
 
     active: parseSheetBoolean(activeValue, true),
 
@@ -1401,6 +1403,9 @@ function normalizeCustomer(raw = {}) {
 
     deliveryTime: cleanText(raw.deliveryTime, 60),
 
+    recipientName: cleanText(raw.recipientName, 100),
+    recipientPhone: cleanText(raw.recipientPhone, 30),
+    cardMessage: cleanText(raw.cardMessage, 400),
     note: cleanText(raw.note, 600)
 
   };
@@ -1416,11 +1421,19 @@ function normalizeCustomer(raw = {}) {
 
 
   if (fulfillment === 'delivery') {
+    if (raw.sameRecipient === 'yes' || raw.sameRecipient === true) {
+      customer.recipientName = customer.name;
+      customer.recipientPhone = customer.phone;
+    }
+    if (customer.recipientName.length < 2) throw new Error('Укажите имя получателя');
+    if (!isValidPhone(customer.recipientPhone)) throw new Error('Проверьте телефон получателя');
     if (customer.city.length < 2) throw new Error('Укажите город');
     if (customer.address.length < 4) throw new Error('Укажите адрес доставки');
   } else {
     customer.city = '';
     customer.address = '';
+    customer.recipientName = '';
+    customer.recipientPhone = '';
   }
 
   if (!customer.deliveryDate || !customer.deliveryTime) {
@@ -1553,13 +1566,15 @@ function formatOrderMessage(order, title = '🌸 Новый заказ TATI Flow
 
     '',
 
-    '👤 КЛИЕНТ',
+    '👤 ЗАКАЗЧИК',
 
     `${order.customer.name}`,
 
     `📞 ${order.customer.phone}`,
 
     order.customer.email ? `✉️ ${order.customer.email}` : null,
+    order.customer.recipientName ? `🎁 Получатель: ${order.customer.recipientName}` : null,
+    order.customer.recipientPhone ? `📞 Телефон получателя: ${order.customer.recipientPhone}` : null,
 
     '',
 
@@ -1589,6 +1604,7 @@ function formatOrderMessage(order, title = '🌸 Новый заказ TATI Flow
 
     order.customer.deliveryTime ? `🕒 ${formatSlotWindow(order.customer.deliveryTime)}` : null,
 
+    order.customer.cardMessage ? `💌 Открытка: ${order.customer.cardMessage}` : null,
     order.customer.note ? `📝 ${order.customer.note}` : null
 
   ].filter(Boolean).join('\n');
@@ -2475,6 +2491,9 @@ app.get('/admin', adminAuth, async (req, res) => {
 
 
 
+              ${customer.recipientName ? `<p>Получатель: ${escapeHtml(customer.recipientName)}</p>` : ''}
+              ${customer.recipientPhone ? `<p>Телефон получателя: ${escapeHtml(customer.recipientPhone)}</p>` : ''}
+              ${customer.cardMessage ? `<p>Открытка: ${escapeHtml(customer.cardMessage)}</p>` : ''}
               ${customer.note
 
           ? `<p>Комментарий: ${escapeHtml(customer.note)}</p>`
@@ -3077,9 +3096,17 @@ app.get('/', (_req, res) => {
   res.redirect(302, '/he/');
 });
 
+app.get('/:lang/catalog/:category/:subcategory/', async (req, res, next) => {
+  const { lang, category, subcategory } = req.params;
+  if (!SITE_LANGUAGES.includes(lang) || !['bouquet','composition','potted','home','gift'].includes(category) || !/^[a-z0-9_-]{1,60}$/.test(subcategory)) return next();
+  try { await sendLocalizedIndex(res, lang, `${category}/${subcategory}`); }
+  catch (error) { console.error('Localized catalog error:', error); res.status(500).send('Page unavailable'); }
+});
+
 app.get('/:lang/catalog/:category/', async (req, res, next) => {
   const { lang, category } = req.params;
   if (!SITE_LANGUAGES.includes(lang) || !['bouquet','mono','composition','potted','home','gift','wedding','all'].includes(category)) return next();
+  if (category === 'mono' || category === 'wedding') return res.redirect(301, `/${lang}/catalog/bouquet/${category === 'mono' ? 'mono' : 'bridal'}/`);
   try { await sendLocalizedIndex(res, lang, category); }
   catch (error) { console.error('Localized catalog error:', error); res.status(500).send('Page unavailable'); }
 });

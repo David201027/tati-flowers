@@ -4639,3 +4639,9 @@ html[dir="rtl"] .catalog-back > span:first-child, html[dir="rtl"] .catalog-all-l
 .gallery-count { position:absolute; bottom:18px; right:12px; background:rgba(255,255,255,.92); border-radius:999px; padding:6px 9px; font:500 11px var(--sans); }
 @media(min-width:701px) { .product-modal-image { min-height:min(560px,calc(100dvh - 48px)); } .product-modal-content { min-height:0; justify-content:flex-start; } }
 .product-modal-content .product-pot-note { margin:14px 0; padding:12px 14px; background:#f5f1ed; border-radius:14px; color:#74695f; font:400 11px/1.6 var(--sans); }
+
+.checkout-group-title { font:500 15px/1.4 var(--sans); margin:12px 0 4px; }
+.checkout-recipient { display:grid; gap:12px; padding:14px; border:1px solid var(--line); border-radius:var(--radius-sm); }
+.checkout-form .recipient-checkbox { display:flex; align-items:center; gap:9px; cursor:pointer; }
+.checkout-form .recipient-checkbox input { width:18px; height:18px; min-height:0; padding:0; flex:0 0 18px; accent-color:var(--ink); }
+.checkout-recipient .checkout-group-title { margin:0; }

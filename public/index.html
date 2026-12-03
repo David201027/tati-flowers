@@ -189,12 +189,12 @@
         <div class="nav-catalog-menu">
           <a href="#catalog" data-category-link="all" data-i18n="all">הכול</a>
           <a href="#catalog" data-category-link="bouquet" data-i18n="bouquetCategory">זרים</a>
-          <a href="#catalog" data-category-link="mono" data-i18n="monoCategory">זרים מפרח אחד</a>
+
           <a href="#catalog" data-category-link="composition" data-i18n="composition">סידורים</a>
           <a href="#catalog" data-category-link="potted" data-i18n="pottedCategory">עציצים</a>
           <a href="#catalog" data-category-link="home" data-i18n="homeCategory">אגרטלים וכלי שתילה</a>
           <a href="#catalog" data-category-link="gift" data-i18n="gift">מתנות</a>
-          <a href="#catalog" data-category-link="wedding" data-i18n="wedding">חתונות</a>
+
         </div>
       </div>
 
@@ -1040,15 +1040,16 @@
 
         </div>
 
+        <h3 class="checkout-group-title" data-i18n="buyerTitle">פרטי המזמין</h3>
         <div class="field-grid checkout-customer-fields">
           <label>
-            <span data-i18n="nameLabel">שם *</span>
+            <span data-i18n="buyerName">שם *</span>
             <input name="name" required autocomplete="name" placeholder="השם שלכם"
               data-i18n-placeholder="namePlaceholder">
           </label>
 
           <label>
-            <span data-i18n="phoneLabel">טלפון *</span>
+            <span data-i18n="buyerPhone">טלפון *</span>
             <input name="phone" required autocomplete="tel" type="tel" placeholder="טלפון"
               data-i18n-placeholder="phonePlaceholder">
           </label>
@@ -1060,6 +1061,15 @@
 
 
 
+
+        <section id="recipientSection" class="checkout-recipient">
+          <h3 class="checkout-group-title" data-i18n="recipientTitle">פרטי המקבל</h3>
+          <label class="recipient-checkbox"><input type="checkbox" id="sameRecipient" name="sameRecipient" value="yes"><span data-i18n="sameRecipient">אני מקבל/ת את ההזמנה</span></label>
+          <div id="recipientFields" class="field-grid">
+            <label><span data-i18n="recipientName">שם המקבל *</span><input name="recipientName" autocomplete="section-recipient name" maxlength="100" required></label>
+            <label><span data-i18n="recipientPhone">טלפון המקבל *</span><input name="recipientPhone" type="tel" autocomplete="section-recipient tel" maxlength="30" required></label>
+          </div>
+        </section>
 
         <div class="field-grid" id="deliveryFields">
 
@@ -1097,7 +1107,7 @@
 
           <label>
 
-            <span data-i18n="addressLabel">כתובת *</span>
+            <span data-i18n="recipientAddress">כתובת *</span>
 
             <input name="address" required placeholder="רחוב, מספר בית, דירה"
               data-i18n-placeholder="addressPlaceholder">
@@ -1159,9 +1169,8 @@
 
 
 
-        <label><span data-i18n="noteLabel">הערות להזמנה</span><textarea name="note"
-            placeholder="טקסט לכרטיס, קוד כניסה, בקשות מיוחדות לזר…"
-            data-i18n-placeholder="notePlaceholder"></textarea></label>
+        <label><span data-i18n="cardMessage">ברכה לכרטיס</span><textarea name="cardMessage" maxlength="400" data-i18n-placeholder="cardMessage"></textarea></label>
+        <label><span data-i18n="orderInstructions">הערות למשלוח או להזמנה</span><textarea name="note" maxlength="600" data-i18n-placeholder="orderInstructions"></textarea></label>
 
 
 

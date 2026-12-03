@@ -9,6 +9,17 @@ let bouquets = [];
 const I18N = {
 
   he: {
+    buyerTitle: "פרטי המזמין",
+    buyerName: "שם המזמין *",
+    buyerPhone: "טלפון המזמין *",
+    recipientTitle: "פרטי המקבל",
+    sameRecipient: "אני מקבל/ת את ההזמנה",
+    recipientName: "שם המקבל *",
+    recipientPhone: "טלפון המקבל *",
+    cardMessage: "ברכה לכרטיס",
+    orderInstructions: "הערות למשלוח או להזמנה",
+    recipientAddress: "כתובת המקבל *",
+
 
     navBouquets: 'זרי פרחים',
     navCatalog: 'קטלוג',
@@ -319,6 +330,17 @@ const I18N = {
 
 
   en: {
+    buyerTitle: "Customer details",
+    buyerName: "Your name *",
+    buyerPhone: "Your phone *",
+    recipientTitle: "Recipient details",
+    sameRecipient: "I am the recipient",
+    recipientName: "Recipient name *",
+    recipientPhone: "Recipient phone *",
+    cardMessage: "Card message",
+    orderInstructions: "Delivery or order instructions",
+    recipientAddress: "Recipient address *",
+
 
     navBouquets: 'Bouquets',
     navCatalog: 'Catalog',
@@ -627,6 +649,17 @@ const I18N = {
 
 
   ru: {
+    buyerTitle: "Данные заказчика",
+    buyerName: "Имя заказчика *",
+    buyerPhone: "Телефон заказчика *",
+    recipientTitle: "Данные получателя",
+    sameRecipient: "Я являюсь получателем",
+    recipientName: "Имя получателя *",
+    recipientPhone: "Телефон получателя *",
+    cardMessage: "Текст для открытки",
+    orderInstructions: "Комментарий к доставке или заказу",
+    recipientAddress: "Адрес получателя *",
+
 
     navBouquets: 'Букеты',
     navCatalog: 'Каталог',
@@ -936,6 +969,17 @@ const I18N = {
 
 
   uk: {
+    buyerTitle: "Дані замовника",
+    buyerName: "Ім’я замовника *",
+    buyerPhone: "Телефон замовника *",
+    recipientTitle: "Дані отримувача",
+    sameRecipient: "Я є отримувачем",
+    recipientName: "Ім’я отримувача *",
+    recipientPhone: "Телефон отримувача *",
+    cardMessage: "Текст для листівки",
+    orderInstructions: "Коментар до доставки або замовлення",
+    recipientAddress: "Адреса отримувача *",
+
     navBouquets: 'Букети',
     navCatalog: 'Каталог',
     navEvents: 'Весілля та події',
@@ -1120,6 +1164,17 @@ const I18N = {
 
 
   fr: {
+    buyerTitle: "Coordonnées du client",
+    buyerName: "Votre nom *",
+    buyerPhone: "Votre téléphone *",
+    recipientTitle: "Coordonnées du destinataire",
+    sameRecipient: "Je suis le destinataire",
+    recipientName: "Nom du destinataire *",
+    recipientPhone: "Téléphone du destinataire *",
+    cardMessage: "Message pour la carte",
+    orderInstructions: "Instructions de livraison ou de commande",
+    recipientAddress: "Adresse du destinataire *",
+
 
     navBouquets: 'Bouquets',
     navCatalog: 'Catalogue',
@@ -1487,11 +1542,46 @@ const BUILTIN_PRODUCT_TRANSLATIONS = {
 
 
 
-const CATALOG_CATEGORIES = ['bouquet','mono','composition','potted','home','gift','wedding'];
+const CATALOG_CATEGORIES = ['bouquet','composition','potted','home','gift'];
+const SUBCATEGORY_NAMES = {
+  mixed: ['זרים משולבים','Mixed bouquets','Сборные букеты','Збірні букети','Bouquets composés'],
+  mono: ['זרים מפרח אחד','Mono bouquets','Монобукеты','Монобукети','Bouquets monofleurs'],
+  roses: ['זרי ורדים','Rose bouquets','Букеты из роз','Букети з троянд','Bouquets de roses'],
+  seasonal: ['קולקציה עונתית','Seasonal collection','Сезонная коллекция','Сезонна колекція','Collection de saison'],
+  bridal: ['זרי כלה','Bridal bouquets','Свадебные букеты','Весільні букети','Bouquets de mariée'],
+  baskets: ['סלסלות','Baskets','В корзинах','У кошиках','Paniers'],
+  boxes: ['קופסאות','Boxes','В коробках','У коробках','Boîtes'],
+  'vase-arrangements': ['סידורים באגרטלים','Vase arrangements','В вазах','У вазах','Compositions en vase'],
+  orchids: ['סחלבים','Orchids','Орхидеи','Орхідеї','Orchidées'],
+  'mini-orchids': ['מיני סחלבים','Mini orchids','Мини-орхидеи','Мініорхідеї','Mini-orchidées'],
+  flowering: ['צמחים פורחים','Flowering plants','Цветущие растения','Квітучі рослини','Plantes fleuries'],
+  foliage: ['צמחי עלווה','Foliage plants','Декоративно-лиственные растения','Декоративно-листяні рослини','Plantes à feuillage'],
+  succulents: ['סוקולנטים וקקטוסים','Succulents & cacti','Суккуленты и кактусы','Сукуленти та кактуси','Succulentes et cactus'],
+  'glass-vases': ['אגרטלי זכוכית','Glass vases','Стеклянные вазы','Скляні вази','Vases en verre'],
+  'ceramic-vases': ['אגרטלי קרמיקה','Ceramic vases','Керамические вазы','Керамічні вази','Vases en céramique'],
+  planters: ['כלי שתילה','Planters','Горшки и кашпо','Горщики та кашпо','Cache-pots'],
+  'gift-sets': ['מארזי מתנה','Gift sets','Подарочные наборы','Подарункові набори','Coffrets cadeaux'],
+  sweets: ['שוקולד וממתקים','Chocolate & sweets','Шоколад и сладости','Шоколад і солодощі','Chocolats et confiseries'],
+  candles: ['נרות','Candles','Свечи','Свічки','Bougies'],
+  cards: ['כרטיסי ברכה','Greeting cards','Открытки','Листівки','Cartes de vœux']
+};
+const LANG_ORDER = ['he','en','ru','uk','fr'];
+function subLabel(key) { return SUBCATEGORY_NAMES[key]?.[LANG_ORDER.indexOf(state.lang)] || key.replace(/-/g,' '); }
+function normalizeCatalogFilter(value) {
+  if (value === 'mono') return 'bouquet/mono';
+  if (value === 'wedding') return 'bouquet/bridal';
+  return value;
+}
+function catalogProduct(item) {
+  const legacy = normalizeCategory(item.category);
+  const category = ['mono','wedding'].includes(legacy) ? 'bouquet' : legacy;
+  const subcategory = String(item.subcategory || '').trim().toLowerCase();
+  return {...item, category, subcategory: subcategory !== 'all' && /^[a-z0-9_-]{1,60}$/.test(subcategory) ? subcategory : legacy === 'mono' ? 'mono' : legacy === 'wedding' ? 'bridal' : category === 'bouquet' ? 'mixed' : ''};
+}
 
 function categoryFromPath() {
   const parts = location.pathname.split('/').filter(Boolean);
-  return parts[1] === 'catalog' && [...CATALOG_CATEGORIES, 'all'].includes(parts[2]) ? parts[2] : null;
+  return parts[1] === 'catalog' && [...CATALOG_CATEGORIES, 'all','mono','wedding'].includes(parts[2]) ? normalizeCatalogFilter(parts.slice(2,4).join('/')) : null;
 }
 
 function catalogPath(lang, category) {
@@ -1499,6 +1589,7 @@ function catalogPath(lang, category) {
 }
 
 function navigateCatalog(category, scroll = true) {
+  category = normalizeCatalogFilter(category);
   state.filter = category;
   const path = catalogPath(state.lang, category);
   if (location.pathname !== path) history.pushState({}, '', path + '#catalog');
@@ -1518,11 +1609,11 @@ function updateCatalogLinks() {
   });
   document.querySelectorAll('[data-category-link]').forEach(link => {
     const cat = link.dataset.categoryLink;
-    link.href = catalogPath(state.lang, cat === 'all' ? 'all' : cat) + '#catalog';
+    link.href = catalogPath(state.lang, normalizeCatalogFilter(cat)) + '#catalog';
   });
   document.querySelectorAll('a.logo').forEach(link => { link.href = catalogPath(state.lang, null); });
   const back = document.querySelector('#catalogBack');
-  if (back) back.href = catalogPath(state.lang, null) + '#catalog';
+  if (back) back.href = catalogPath(state.lang, state.filter?.includes('/') ? state.filter.split('/')[0] : null) + '#catalog';
 }
 
 const savedCart = readStorage('tati-cart-v2', {});
@@ -2585,30 +2676,35 @@ function setLanguage(lang) {
 
 function renderCategories() {
   if (!el.categories) return;
-  const inside = state.filter !== null;
+  const [category, sub] = (state.filter || '').split('/');
+  const inside = !!category;
   const nav = document.querySelector('#catalogNavigation');
   const heading = document.querySelector('#catalog .section-head h2');
   const intro = document.querySelector('#catalog .section-head > p:last-child');
   const current = document.querySelector('#catalogCurrent');
-  const label = state.filter === 'all' ? t('allProducts') : categoryLabel(state.filter);
+  const label = category === 'all' ? t('allProducts') : categoryLabel(category);
   nav.hidden = !inside;
-  heading.textContent = inside ? label : t('findFlowers');
+  heading.textContent = sub && sub !== 'all' ? subLabel(sub) : inside ? label : t('findFlowers');
   if (intro) intro.hidden = inside;
-  current.textContent = inside ? label : '';
-  el.categories.hidden = inside;
+  current.textContent = inside ? label + (sub ? ' / ' + (sub === 'all' ? t('allProducts') : subLabel(sub)) : '') : '';
+  const backLabel = document.querySelector('#catalogBack [data-i18n]');
+  if (backLabel) backLabel.textContent = sub ? label : t('backCategories');
   updateCatalogLinks();
-  if (inside) return;
-  const categories = CATALOG_CATEGORIES.filter(cat => bouquets.some(p => p.category === cat));
-  const cards = categories.map(cat => {
-    const items = bouquets.filter(p => p.category === cat);
-    const cover = items.map(p => safeImage(p.categoryImage)).find(Boolean)
-      || items.flatMap(p => getProductImages(p)).find(Boolean);
-    const title = categoryLabel(cat);
-    return `<a class="category-card" href="${catalogPath(state.lang,cat)}#catalog" data-filter="${cat}">
-      <div class="category-card-image">${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(title)}" loading="lazy">` : `<span>TATI flowers</span>`}</div>
-      <span class="category-card-title">${escapeHtml(title)}</span></a>`;
+  const items = bouquets.filter(p => p.category === category);
+  const subs = [...new Set(items.map(p => p.subcategory).filter(Boolean))];
+  const showSubs = inside && category !== 'all' && !sub && subs.length > 0;
+  el.categories.hidden = inside && !showSubs;
+  if (el.categories.hidden) { el.categories.innerHTML = ''; return; }
+  const keys = showSubs ? subs : CATALOG_CATEGORIES.filter(cat => bouquets.some(p => p.category === cat));
+  const cards = keys.map(key => {
+    const group = showSubs ? items.filter(p => p.subcategory === key) : bouquets.filter(p => p.category === key);
+    const cover = group.map(p => safeImage(showSubs ? p.subcategoryImage : p.categoryImage)).find(Boolean) || group.flatMap(p => getProductImages(p)).find(Boolean);
+    const title = showSubs ? subLabel(key) : categoryLabel(key);
+    const target = showSubs ? `${category}/${key}` : key;
+    return `<a class="category-card" href="${catalogPath(state.lang,target)}#catalog" data-filter="${target}"><div class="category-card-image">${cover ? `<img src="${escapeHtml(cover)}" alt="${escapeHtml(title)}" loading="lazy">` : '<span>TATI flowers</span>'}</div><span class="category-card-title">${escapeHtml(title)}</span></a>`;
   });
-  if (categories.length) cards.push(`<a class="catalog-all-link" href="${catalogPath(state.lang,'all')}#catalog" data-filter="all">${escapeHtml(t('allProducts'))} <span aria-hidden="true">→</span></a>`);
+  const all = showSubs ? `${category}/all` : 'all';
+  if (keys.length) cards.push(`<a class="catalog-all-link" href="${catalogPath(state.lang,all)}#catalog" data-filter="${all}">${escapeHtml(t('allProducts'))} <span aria-hidden="true">→</span></a>`);
   el.categories.innerHTML = cards.join('');
 }
 
@@ -2798,19 +2894,12 @@ function renderProducts(message = '') {
     return;
 
   }
-  el.products.hidden = state.filter === null;
-  if (state.filter === null) { el.products.innerHTML = ''; return; }
-  const items = bouquets.filter(
-
-    b =>
-
-      state.filter === 'all' ||
-
-      b.category === state.filter
-
-  );
-
-
+  const [category, sub] = (state.filter || '').split('/');
+  const group = bouquets.filter(b => category === 'all' || b.category === category);
+  const showSubs = category && category !== 'all' && !sub && group.some(b => b.subcategory);
+  el.products.hidden = !category || !!showSubs;
+  if (el.products.hidden) { el.products.innerHTML = ''; return; }
+  const items = group.filter(b => !sub || sub === 'all' || b.subcategory === sub);
 
   el.products.innerHTML = items.length
 
@@ -3056,6 +3145,7 @@ async function openCheckout() {
 
   closeCart();
 
+  updateRecipientUI();
   renderCart();
 
 
@@ -3283,7 +3373,24 @@ document.addEventListener(
 
 
 
+function updateRecipientUI() {
+  const section = document.querySelector('#recipientSection');
+  const same = document.querySelector('#sameRecipient');
+  const fields = document.querySelector('#recipientFields');
+  if (!section || !same || !fields) return;
+  const delivery = state.fulfillment === 'delivery';
+  section.hidden = !delivery;
+  same.disabled = !delivery;
+  fields.hidden = !delivery || same.checked;
+  fields.querySelectorAll('input').forEach(input => {
+    input.disabled = fields.hidden;
+    input.required = !fields.hidden;
+  });
+}
+document.querySelector('#sameRecipient')?.addEventListener('change', updateRecipientUI);
+
 function updateFulfillmentUI() {
+  updateRecipientUI();
   const deliveryFields =
     document.querySelector('#deliveryFields');
 
@@ -3432,7 +3539,7 @@ el.categories?.addEventListener('click', e => {
 document.querySelector('#catalogBack')?.addEventListener('click', e => {
   if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
   e.preventDefault();
-  navigateCatalog(null);
+  navigateCatalog(state.filter?.includes('/') ? state.filter.split('/')[0] : null);
 });
 window.addEventListener('popstate', () => {
   const lang = location.pathname.split('/').filter(Boolean)[0];
@@ -4534,6 +4641,8 @@ function localizeKnownError(message) {
 
 
   const known = {
+    'Укажите имя получателя': {he:'נא להזין את שם המקבל',en:'Please enter the recipient name',ru:'Укажите имя получателя',uk:'Вкажіть ім’я отримувача',fr:'Veuillez saisir le nom du destinataire'},
+    'Проверьте телефон получателя': {he:'נא לבדוק את טלפון המקבל',en:'Please check the recipient phone number',ru:'Проверьте телефон получателя',uk:'Перевірте телефон отримувача',fr:'Veuillez vérifier le téléphone du destinataire'},
 
     'Корзина пуста': {
 
@@ -5231,10 +5340,7 @@ async function loadCatalog() {
             Number(item.price) > 0
 
         )
-        .map(item => ({
-          ...item,
-          category: normalizeCategory(item.category)
-        }))
+        .map(catalogProduct)
 
         .sort(
 
