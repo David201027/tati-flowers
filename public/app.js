@@ -129,6 +129,9 @@ const I18N = {
     checkout: 'להשלמת הזמנה',
 
 
+potNote: 'שימו לב: המראה והצבע של העציץ עשויים להיות שונים מהתמונה בהתאם למלאי הזמין.',
+
+
 
     checkoutEyebrow: 'השלמת הזמנה',
 
@@ -170,8 +173,7 @@ const I18N = {
     bouquetCategory: 'זרים',
     monoCategory: 'זרים מפרח אחד',
     pottedCategory: 'עציצים',
-
-    homeCategory: "אגרטלים וכלי שתילה",
+    homeCategory: 'אגרטלים וכלי שתילה',
 
     everyday: 'ליום-יום',
 
@@ -491,9 +493,7 @@ const I18N = {
     bouquetCategory: 'Bouquets',
     monoCategory: 'Mono Bouquets',
     pottedCategory: 'Potted Plants',
-
-    homeCategory: "Vases & Planters",
-
+    homeCategory: 'Vases & Planters',
     everyday: 'Everyday',
 
     love: 'Love',
@@ -512,6 +512,7 @@ const I18N = {
 
     from: 'From ',
 
+    potNote: 'Please note: the style and color of the pot may differ from the photo depending on availability.',
     addToCart: 'Add to cart',
 
     inCart: 'In cart',
@@ -810,8 +811,7 @@ const I18N = {
     bouquetCategory: 'Букеты',
     monoCategory: 'Монобукеты',
     pottedCategory: 'Вазоны',
-
-    homeCategory: "Вазы и кашпо",
+    homeCategory: 'Вазы и кашпо',
 
     everyday: 'На каждый день',
 
@@ -903,6 +903,7 @@ const I18N = {
 
     pickupOption: 'Самовывоз',
 
+    potNote: 'Обратите внимание: внешний вид и цвет горшка могут отличаться от представленного на фото в зависимости от наличия.',
     pickupFree: 'Бесплатно',
 
     pickupAddressTitle: 'Адрес самовывоза',
@@ -989,6 +990,8 @@ const I18N = {
     cartShort: 'Кошик',
     order: 'Замовити',
 
+    potNote: 'Зверніть увагу: вигляд і колір горщика можуть відрізнятися від фото залежно від наявності.',
+
     heroEyebrow: 'FLORAL STUDIO · ISRAEL',
     heroTitle: 'Квіти для прекрасних моментів.',
     chooseBouquet: 'Обрати букет',
@@ -1053,8 +1056,7 @@ const I18N = {
     bouquetCategory: 'Букети',
     monoCategory: 'Монобукети',
     pottedCategory: 'Рослини в горщиках',
-
-    homeCategory: "Вази та кашпо",
+    homeCategory: 'Вази та кашпо',
     everyday: 'На кожен день',
     love: 'Кохання',
     event: 'Події',
@@ -1299,6 +1301,8 @@ const I18N = {
 
     addressLabel: 'Adresse *',
 
+
+    potNote: 'Veuillez noter : le style et la couleur du pot peuvent différer de la photo selon les disponibilités.',
     cityPlaceholder: 'Tel Aviv',
 
     addressPlaceholder: 'Rue, numéro, appartement',
@@ -1325,8 +1329,7 @@ const I18N = {
     bouquetCategory: 'Bouquets',
     monoCategory: 'Mono-bouquets',
     pottedCategory: 'Plantes en pot',
-
-    homeCategory: "Vases et cache-pots",
+    homeCategory: 'Vases & cache-pots',
 
     everyday: 'Tous les jours',
 
@@ -1499,6 +1502,10 @@ const CATEGORY_KEYS = {
   love: 'bouquetCategory',
   event: 'bouquetCategory'
 };
+
+
+const productPotNote =
+  document.querySelector('#productPotNote');
 
 
 
@@ -3784,6 +3791,12 @@ function openProductModal(id) {
 
 
   const product = localizedProduct(raw);
+
+
+  if (productPotNote) {
+  productPotNote.hidden =
+    product.category !== 'potted';
+}
 
 
 
