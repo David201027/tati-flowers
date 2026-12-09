@@ -129,9 +129,6 @@ const I18N = {
     checkout: 'להשלמת הזמנה',
 
 
-potNote: 'שימו לב: המראה והצבע של העציץ עשויים להיות שונים מהתמונה בהתאם למלאי הזמין.',
-
-
 
     checkoutEyebrow: 'השלמת הזמנה',
 
@@ -173,7 +170,8 @@ potNote: 'שימו לב: המראה והצבע של העציץ עשויים לה
     bouquetCategory: 'זרים',
     monoCategory: 'זרים מפרח אחד',
     pottedCategory: 'עציצים',
-    homeCategory: 'אגרטלים וכלי שתילה',
+
+    homeCategory: "אגרטלים וכלי שתילה",
 
     everyday: 'ליום-יום',
 
@@ -493,7 +491,9 @@ potNote: 'שימו לב: המראה והצבע של העציץ עשויים לה
     bouquetCategory: 'Bouquets',
     monoCategory: 'Mono Bouquets',
     pottedCategory: 'Potted Plants',
-    homeCategory: 'Vases & Planters',
+
+    homeCategory: "Vases & Planters",
+
     everyday: 'Everyday',
 
     love: 'Love',
@@ -512,7 +512,6 @@ potNote: 'שימו לב: המראה והצבע של העציץ עשויים לה
 
     from: 'From ',
 
-    potNote: 'Please note: the style and color of the pot may differ from the photo depending on availability.',
     addToCart: 'Add to cart',
 
     inCart: 'In cart',
@@ -811,7 +810,8 @@ potNote: 'שימו לב: המראה והצבע של העציץ עשויים לה
     bouquetCategory: 'Букеты',
     monoCategory: 'Монобукеты',
     pottedCategory: 'Вазоны',
-    homeCategory: 'Вазы и кашпо',
+
+    homeCategory: "Вазы и кашпо",
 
     everyday: 'На каждый день',
 
@@ -903,7 +903,6 @@ potNote: 'שימו לב: המראה והצבע של העציץ עשויים לה
 
     pickupOption: 'Самовывоз',
 
-    potNote: 'Обратите внимание: внешний вид и цвет горшка могут отличаться от представленного на фото в зависимости от наличия.',
     pickupFree: 'Бесплатно',
 
     pickupAddressTitle: 'Адрес самовывоза',
@@ -990,8 +989,6 @@ potNote: 'שימו לב: המראה והצבע של העציץ עשויים לה
     cartShort: 'Кошик',
     order: 'Замовити',
 
-    potNote: 'Зверніть увагу: вигляд і колір горщика можуть відрізнятися від фото залежно від наявності.',
-
     heroEyebrow: 'FLORAL STUDIO · ISRAEL',
     heroTitle: 'Квіти для прекрасних моментів.',
     chooseBouquet: 'Обрати букет',
@@ -1056,7 +1053,8 @@ potNote: 'שימו לב: המראה והצבע של העציץ עשויים לה
     bouquetCategory: 'Букети',
     monoCategory: 'Монобукети',
     pottedCategory: 'Рослини в горщиках',
-    homeCategory: 'Вази та кашпо',
+
+    homeCategory: "Вази та кашпо",
     everyday: 'На кожен день',
     love: 'Кохання',
     event: 'Події',
@@ -1301,8 +1299,6 @@ potNote: 'שימו לב: המראה והצבע של העציץ עשויים לה
 
     addressLabel: 'Adresse *',
 
-
-    potNote: 'Veuillez noter : le style et la couleur du pot peuvent différer de la photo selon les disponibilités.',
     cityPlaceholder: 'Tel Aviv',
 
     addressPlaceholder: 'Rue, numéro, appartement',
@@ -1329,7 +1325,8 @@ potNote: 'שימו לב: המראה והצבע של העציץ עשויים לה
     bouquetCategory: 'Bouquets',
     monoCategory: 'Mono-bouquets',
     pottedCategory: 'Plantes en pot',
-    homeCategory: 'Vases & cache-pots',
+
+    homeCategory: "Vases et cache-pots",
 
     everyday: 'Tous les jours',
 
@@ -1504,10 +1501,6 @@ const CATEGORY_KEYS = {
 };
 
 
-const productPotNote =
-  document.querySelector('#productPotNote');
-
-
 
 const BUILTIN_PRODUCT_TRANSLATIONS = {
 
@@ -1583,7 +1576,7 @@ function catalogProduct(item) {
   const legacy = normalizeCategory(item.category);
   const category = ['mono','wedding'].includes(legacy) ? 'bouquet' : legacy;
   const subcategory = String(item.subcategory || '').trim().toLowerCase();
-  return {...item, category, subcategory: subcategory !== 'all' && /^[a-z0-9_-]{1,60}$/.test(subcategory) ? subcategory : legacy === 'mono' ? 'mono' : legacy === 'wedding' ? 'bridal' : category === 'bouquet' ? 'mixed' : ''};
+  return {...item, category, subcategory: legacy === 'mono' && !['mono','roses'].includes(subcategory) ? 'mono' : subcategory !== 'all' && /^[a-z0-9_-]{1,60}$/.test(subcategory) ? subcategory : legacy === 'mono' ? 'mono' : legacy === 'wedding' ? 'bridal' : category === 'bouquet' ? 'mixed' : ''};
 }
 
 function categoryFromPath() {
@@ -2154,7 +2147,7 @@ function cartKey(id, size = '', flowerCount = '') {
 
 
 
-  return `${id}::${size}::${flowerCount}`;
+  return `${id}::${size || ''}::${flowerCount || ''}`;
 
 }
 
@@ -2186,50 +2179,45 @@ function parseCartKey(key) {
 
 
 
-function productHasSizes(product) {
-
-  return Boolean(
-
-    product?.priceS ||
-
-    product?.priceM ||
-
-    product?.priceL
-
-  );
-
+function positiveCount(value) {
+  const n = Number(value);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
 }
 
+function isMonoProduct(product) {
+  return product?.category === 'mono' || (product?.category === 'bouquet' && ['mono', 'roses'].includes(product.subcategory));
+}
 
+function fixedFlowerCount(product) {
+  if (!isMonoProduct(product)) return null;
+  return positiveCount(product.quantityDefault) || positiveCount(String(product.name || '').match(/^\d+/)?.[0]);
+}
 
-function productPrice(
-  product,
-  size = '',
-  flowerCount = null
-) {
+function availableSizes(product) {
+  return ['S', 'M', 'L'].filter(size => Number.isFinite(Number(product?.[`price${size}`])) && Number(product[`price${size}`]) > 0 && (!isMonoProduct(product) || positiveCount(product[`count${size}`])));
+}
 
+function defaultSize(product) {
+  const sizes = availableSizes(product);
+  return sizes.includes('M') ? 'M' : sizes[0] || '';
+}
+
+function productHasSizes(product) {
+  return availableSizes(product).length > 0;
+}
+
+function productPrice(product, size = '') {
   if (!product) return 0;
+  return Number(size && availableSizes(product).includes(size) ? product[`price${size}`] : product.price);
+}
 
-  if (flowerCount && product.unitPrice) {
-    return Math.round(
-      Number(flowerCount) *
-      Number(product.unitPrice)
-    );
-  }
+function variantFlowerCount(product, size) {
+  return isMonoProduct(product) ? (size ? positiveCount(product[`count${size}`]) : fixedFlowerCount(product)) : null;
+}
 
-  if (size === 'S' && product.priceS) {
-    return Number(product.priceS);
-  }
-
-  if (size === 'M' && product.priceM) {
-    return Number(product.priceM);
-  }
-
-  if (size === 'L' && product.priceL) {
-    return Number(product.priceL);
-  }
-
-  return Number(product.price);
+function catalogPrice(product) {
+  const sizes = availableSizes(product);
+  return sizes.length ? Math.min(...sizes.map(size => productPrice(product, size))) : Number(product.price);
 }
 
 function cartTotal() {
@@ -2320,7 +2308,12 @@ function safeImage(value) {
   return url.replace(/['"()\\<>\s]/g, ch => encodeURIComponent(ch));
 }
 
-function getProductImages(product) {
+function getProductImages(product, size = defaultSize(product)) {
+  if (isMonoProduct(product)) {
+    const selected = size ? safeImage(product[`photo${size}`]) : '';
+    const fallback = safeImage(product.image) || (Array.isArray(product.images) ? product.images.map(safeImage).find(Boolean) : '');
+    return [selected || fallback].filter(Boolean);
+  }
   return [...new Set([product.image, ...(Array.isArray(product.images) ? product.images : [])].map(safeImage).filter(Boolean))];
 }
 
@@ -2833,7 +2826,7 @@ function productTemplate(raw) {
 
         <span class="price" dir="ltr">
 
-          ${escapeHtml(t('from'))}${money(b.price)}
+          ${escapeHtml(t('from'))}${money(catalogPrice(b))}
 
         </span>
 
@@ -2940,7 +2933,7 @@ function renderCart() {
         ...localizedProduct(product),
         cartKey: key,
         selectedSize: size,
-        selectedFlowerCount: flowerCount,
+        selectedFlowerCount: variantFlowerCount(product, size),
         selectedPrice: productPrice(product, size, flowerCount),
         quantity
       };
@@ -2950,7 +2943,7 @@ function renderCart() {
   el.cartItems.innerHTML = items.map(b => `
     <article class="cart-item">
       <img
-        src="${safeImage(b.image) || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f2e7e1%22/%3E%3C/svg%3E'}"
+        src="${getProductImages(b, b.selectedSize)[0] || 'data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22120%22 height=%22120%22%3E%3Crect width=%22100%25%22 height=%22100%25%22 fill=%22%23f2e7e1%22/%3E%3C/svg%3E'}"
         alt="${escapeHtml(b.displayName)}"
       >
 
@@ -2958,7 +2951,7 @@ function renderCart() {
         <h3>${escapeHtml(b.displayName)}</h3>
 
         ${b.selectedSize
-      ? `<div class="cart-item-size">Size ${escapeHtml(b.selectedSize)}</div>`
+      ? `<div class="cart-item-size">${escapeHtml(b.selectedSize)}</div>`
       : ''}
 
         ${b.selectedFlowerCount
@@ -3631,24 +3624,7 @@ el.products?.addEventListener(
 
 
 
-      const hasFlowerCount =
-
-        product?.quantityMin &&
-
-        product?.quantityMax &&
-
-        product?.unitPrice;
-
-
-
-      if (
-
-        productHasSizes(product) ||
-
-        hasFlowerCount
-
-      ) {
-
+      if (productHasSizes(product) || isMonoProduct(product)) {
         openProductModal(id);
 
         return;
@@ -3712,8 +3688,8 @@ function showGalleryPhoto(index) {
   galleryCount.textContent = `${galleryIndex + 1} / ${galleryImages.length}`;
   galleryDots.innerHTML = multi ? galleryImages.map((_, i) => `<button type="button" data-photo-index="${i}" aria-label="${escapeHtml(t('galleryPhoto'))} ${i+1}" aria-current="${i === galleryIndex}" class="${i === galleryIndex ? 'active' : ''}"></button>`).join('') : '';
 }
-function openGallery(product) {
-  galleryImages = getProductImages(product);
+function openGallery(product, size) {
+  galleryImages = getProductImages(product, size);
   galleryName = product.displayName;
   galleryIndex = 0;
   showGalleryPhoto(0);
@@ -3762,17 +3738,7 @@ const productSizeL = document.querySelector('#productSizeL');
 
 
 
-const productFlowerCount = document.querySelector('#productFlowerCount');
-
-const flowerCountValue = document.querySelector('#flowerCountValue');
-
-const flowerCountRange = document.querySelector('#flowerCountRange');
-
-const flowerCountMinus = document.querySelector('#flowerCountMinus');
-
-const flowerCountPlus = document.querySelector('#flowerCountPlus');
-
-
+const productFixedCount = document.querySelector('#productFixedCount');
 
 let activeProductId = null;
 
@@ -3793,12 +3759,6 @@ function openProductModal(id) {
   const product = localizedProduct(raw);
 
 
-  if (productPotNote) {
-  productPotNote.hidden =
-    product.category !== 'potted';
-}
-
-
 
   activeProductId = id;
 
@@ -3808,228 +3768,28 @@ function openProductModal(id) {
 
 
 
-  openGallery(product);
   document.querySelector('#productPotNote').hidden = product.category !== 'potted';
   document.querySelector('#productAvailabilityNote').hidden = !['bouquet','mono','composition','wedding'].includes(product.category);
-
-
-
   productModalName.textContent = product.displayName;
-
-
-
-  productModalDescription.textContent =
-
-    product.displayDescription ||
-
-    t('defaultDescription');
-
-
-
-  const hasFlowerCount =
-
-    product.quantityMin &&
-
-    product.quantityMax &&
-
-    product.unitPrice;
-
-
-
-  const hasSizes =
-
-    productHasSizes(product);
-
-
-
-  productFlowerCount.hidden =
-
-    !hasFlowerCount;
-
-
-
-  productSizes.hidden =
-
-    !hasSizes || hasFlowerCount;
-
-
-
-  if (hasFlowerCount) {
-
-    const min = Number(product.quantityMin);
-    const max = Number(product.quantityMax);
-    const nameCount = Number.parseInt(String(product.name || '').match(/^\d+/)?.[0] || '', 10);
-    const calculatedCount = Math.round(Number(product.price) / Number(product.unitPrice));
-    const preferredCount = Number.isInteger(Number(product.quantityDefault))
-      ? Number(product.quantityDefault)
-      : Number.isInteger(nameCount)
-        ? nameCount
-        : calculatedCount;
-
-    activeFlowerCount = Math.min(
-      max,
-      Math.max(min, preferredCount)
-    );
-
-
-
-    flowerCountRange.min =
-
-      String(product.quantityMin);
-
-
-
-    flowerCountRange.max =
-
-      String(product.quantityMax);
-
-
-
-    flowerCountRange.step = '1';
-
-
-
-    flowerCountRange.value =
-
-      String(activeFlowerCount);
-
-
-
-    flowerCountValue.textContent =
-
-      String(activeFlowerCount);
-
-
-
-    productModalPrice.textContent =
-
-      money(
-
-        productPrice(
-
-          product,
-
-          '',
-
-          activeFlowerCount
-
-        )
-
-      );
-
-  } else {
-
-    productSizes
-
-      .querySelectorAll('[data-product-size]')
-
-      .forEach(button => {
-
-        const size =
-
-          button.dataset.productSize;
-
-
-
-        const price =
-
-          productPrice(product, size);
-
-
-
-        button.hidden =
-
-          size === 'S'
-
-            ? !product.priceS
-
-            : size === 'M'
-
-              ? !product.priceM
-
-              : !product.priceL;
-
-
-
-        button.classList.remove('active');
-
-
-
-        const label =
-
-          size === 'S'
-
-            ? productSizeS
-
-            : size === 'M'
-
-              ? productSizeM
-
-              : productSizeL;
-
-
-
-        if (label && price) {
-
-          label.textContent =
-
-            money(price);
-
-        }
-
-      });
-
-
-
-    if (hasSizes) {
-
-      if (product.priceM) {
-
-        activeProductSize = 'M';
-
-      } else if (product.priceS) {
-
-        activeProductSize = 'S';
-
-      } else {
-
-        activeProductSize = 'L';
-
-      }
-
-
-
-      productSizes
-
-        .querySelector(
-
-          `[data-product-size="${activeProductSize}"]`
-
-        )
-
-        ?.classList.add('active');
-
-    }
-
-
-
-    productModalPrice.textContent =
-
-      money(
-
-        productPrice(
-
-          product,
-
-          activeProductSize
-
-        )
-
-      );
-
-  }
-
-
+  productModalDescription.textContent = product.displayDescription || t('defaultDescription');
+  const sizes = availableSizes(product);
+  productSizes.hidden = !sizes.length;
+  activeProductSize = defaultSize(product);
+  activeFlowerCount = variantFlowerCount(product, activeProductSize);
+  productFixedCount.hidden = Boolean(sizes.length || !activeFlowerCount);
+  productFixedCount.textContent = activeFlowerCount ? `${activeFlowerCount} ${t('flowersLabel')}` : '';
+  productSizes.querySelectorAll('[data-product-size]').forEach(button => {
+    const size = button.dataset.productSize;
+    button.hidden = !sizes.includes(size);
+    button.classList.toggle('active', size === activeProductSize);
+    button.setAttribute('aria-pressed', String(size === activeProductSize));
+    const count = variantFlowerCount(product, size);
+    button.querySelector('.size-flower-count').textContent = count ? `${count} ${t('flowersLabel')}` : '';
+    button.querySelector('.size-flower-count').hidden = !count;
+    button.querySelector('.size-price').textContent = money(productPrice(product, size));
+  });
+  productModalPrice.textContent = money(productPrice(product, activeProductSize));
+  openGallery(product, activeProductSize);
 
   productModalBackdrop.hidden = false;
 
@@ -4065,201 +3825,20 @@ function openProductModal(id) {
 
 
 
-function updateFlowerCount(value) {
-
-  if (!activeProductId) return;
-
-
-
-  const product =
-
-    getBouquet(activeProductId);
-
-
-
-  if (!product) return;
-
-
-
-  const min =
-
-    Number(product.quantityMin);
-
-
-
-  const max =
-
-    Number(product.quantityMax);
-
-
-
-  const count = Math.max(
-
-    min,
-
-    Math.min(
-
-      max,
-
-      Number(value)
-
-    )
-
-  );
-
-
-
-  activeFlowerCount = count;
-
-
-
-  flowerCountRange.value =
-
-    String(count);
-
-
-
-  flowerCountValue.textContent =
-
-    String(count);
-
-
-
-  productModalPrice.textContent =
-
-    money(
-
-      productPrice(
-
-        product,
-
-        '',
-
-        count
-
-      )
-
-    );
-
-}
-
-
-
-flowerCountMinus?.addEventListener(
-
-  'click',
-
-  () => {
-
-    updateFlowerCount(
-
-      activeFlowerCount - 1
-
-    );
-
-  }
-
-);
-
-
-
-flowerCountPlus?.addEventListener(
-
-  'click',
-
-  () => {
-
-    updateFlowerCount(
-
-      activeFlowerCount + 1
-
-    );
-
-  }
-
-);
-
-
-
-flowerCountRange?.addEventListener(
-
-  'input',
-
-  () => {
-
-    updateFlowerCount(
-
-      flowerCountRange.value
-
-    );
-
-  }
-
-);
-
-
-
 productSizes?.addEventListener('click', e => {
-
-  const button =
-
-    e.target.closest('[data-product-size]');
-
-
-
-  if (!button || !activeProductId) return;
-
-
-
-  const product =
-
-    getBouquet(activeProductId);
-
-
-
-  if (!product) return;
-
-
-
-  activeProductSize =
-
-    button.dataset.productSize;
-
-
-
-  productSizes
-
-    .querySelectorAll('[data-product-size]')
-
-    .forEach(item =>
-
-      item.classList.remove('active')
-
-    );
-
-
-
-  button.classList.add('active');
-
-
-
-  productModalPrice.textContent =
-
-    money(
-
-      productPrice(
-
-        product,
-
-        activeProductSize
-
-      )
-
-    );
-
+  const button = e.target.closest('[data-product-size]');
+  const raw = getBouquet(activeProductId);
+  if (!button || !raw || !availableSizes(raw).includes(button.dataset.productSize)) return;
+  activeProductSize = button.dataset.productSize;
+  activeFlowerCount = variantFlowerCount(raw, activeProductSize);
+  productSizes.querySelectorAll('[data-product-size]').forEach(item => {
+    const selected = item === button;
+    item.classList.toggle('active', selected);
+    item.setAttribute('aria-pressed', String(selected));
+  });
+  productModalPrice.textContent = money(productPrice(raw, activeProductSize));
+  if (isMonoProduct(raw)) openGallery(localizedProduct(raw), activeProductSize);
 });
-
-
 
 function closeProductPreview() {
 
@@ -5401,16 +4980,25 @@ async function loadCatalog() {
 
 
 
-    [...state.cart.keys()]
-      .forEach(key => {
-        const { id } = parseCartKey(key);
-
-        if (!validIds.has(id)) {
-          state.cart.delete(key);
-        }
-      });
-
-
+    const migratedCart = new Map();
+    for (const [key, quantity] of state.cart) {
+      const { id, size, flowerCount } = parseCartKey(key);
+      const product = getBouquet(id);
+      if (!product) continue;
+      const sizes = availableSizes(product);
+      let chosen = size;
+      if (sizes.length && !sizes.includes(chosen)) {
+        const matches = flowerCount && isMonoProduct(product) ? sizes.filter(v => variantFlowerCount(product, v) === flowerCount) : [];
+        chosen = matches.length === 1 ? matches[0] : '';
+        if (!chosen) continue;
+      }
+      if (!sizes.length && size) continue;
+      const count = variantFlowerCount(product, chosen);
+      if (flowerCount && count !== flowerCount) continue;
+      const nextKey = cartKey(id, chosen, count);
+      migratedCart.set(nextKey, Math.min(20, (migratedCart.get(nextKey) || 0) + quantity));
+    }
+    state.cart = migratedCart;
 
     [...state.favorites]
 

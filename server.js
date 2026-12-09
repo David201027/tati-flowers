@@ -186,11 +186,15 @@ function sanitizeProduct(row = {}) {
 
     price: Math.round(price * 100) / 100,
 
-    priceS: Number(row['price-s']) || null,
-
-    priceM: Number(row['price-m']) || null,
-
-    priceL: Number(row['price-l']) || null,
+    priceS: positivePrice(row['price-s']),
+    priceM: positivePrice(row['price-m']),
+    priceL: positivePrice(row['price-l']),
+    countS: positiveCount(row['count-s']),
+    countM: positiveCount(row['count-m']),
+    countL: positiveCount(row['count-l']),
+    photoS: cleanText(row['photo-s'], 1200),
+    photoM: cleanText(row['photo-m'], 1200),
+    photoL: cleanText(row['photo-l'], 1200),
 
     quantityMin: Number(row['quantity-min']) || null,
 
@@ -924,62 +928,42 @@ function normalizeSize(value) {
   return ['S', 'M', 'L'].includes(size) ? size : '';
 }
 
+function positivePrice(value) {
+  const n = Number(String(value ?? '').trim().replace(',', '.'));
+  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) / 100 : null;
+}
+
+function positiveCount(value) {
+  const n = Number(value);
+  return Number.isSafeInteger(n) && n > 0 ? n : null;
+}
+
+function isMonoProduct(product) {
+  return product.category === 'mono' || (['bouquet', 'everyday', 'love', 'event'].includes(product.category) && ['mono', 'roses'].includes(product.subcategory));
+}
+
+function fixedFlowerCount(product) {
+  if (!isMonoProduct(product)) return null;
+  return positiveCount(product.quantityDefault) || positiveCount(String(product.name || '').match(/^\d+/)?.[0]);
+}
+
+function availableSizes(product) {
+  return ['S', 'M', 'L'].filter(size => positivePrice(product[`price${size}`]) && (!isMonoProduct(product) || positiveCount(product[`count${size}`])));
+}
+
 function getProductVariant(product, row = {}) {
-  const requestedCount = row?.flowerCount === null || row?.flowerCount === undefined || row?.flowerCount === ''
-    ? null
-    : Number.parseInt(row.flowerCount, 10);
-
-  if (requestedCount !== null) {
-    const min = Number(product.quantityMin);
-    const max = Number(product.quantityMax);
-    const unitPrice = Number(product.unitPrice);
-
-    if (
-      !Number.isInteger(requestedCount) ||
-      !Number.isFinite(min) ||
-      !Number.isFinite(max) ||
-      !Number.isFinite(unitPrice) ||
-      requestedCount < min ||
-      requestedCount > max ||
-      unitPrice <= 0
-    ) {
-      throw new Error('Некорректное количество цветов');
-    }
-
-    return {
-      size: null,
-      flowerCount: requestedCount,
-      price: Math.round(requestedCount * unitPrice)
-    };
+  const sizes = availableSizes(product);
+  const size = normalizeSize(row.size);
+  if (sizes.length) {
+    if (!sizes.includes(size)) throw new Error('Выберите доступный размер букета');
+    const flowerCount = isMonoProduct(product) ? positiveCount(product[`count${size}`]) : null;
+    if (row.flowerCount != null && row.flowerCount !== '' && Number(row.flowerCount) !== flowerCount) throw new Error('Количество цветов изменилось. Обновите корзину.');
+    return { size, flowerCount, price: positivePrice(product[`price${size}`]) };
   }
-
-  const size = normalizeSize(row?.size);
-
-  if (size) {
-    const field = {
-      S: 'priceS',
-      M: 'priceM',
-      L: 'priceL'
-    }[size];
-
-    const price = Number(product[field]);
-
-    if (!Number.isFinite(price) || price <= 0) {
-      throw new Error('Этот размер букета недоступен');
-    }
-
-    return {
-      size,
-      flowerCount: null,
-      price
-    };
+  if (row.size || (row.flowerCount != null && row.flowerCount !== '' && Number(row.flowerCount) !== fixedFlowerCount(product))) {
+    throw new Error('Вариант букета изменился. Обновите корзину.');
   }
-
-  return {
-    size: null,
-    flowerCount: null,
-    price: Number(product.price)
-  };
+  return { size: null, flowerCount: fixedFlowerCount(product), price: Number(product.price) };
 }
 
 function newOrderId() {
@@ -1527,11 +1511,7 @@ function formatAdminDate(iso) {
 function formatOrderMessage(order, title = '🌸 Новый заказ TATI Flowers') {
 
   const lines = order.items.map((i, index) => {
-    const variant = i.flowerCount
-      ? ` · ${i.flowerCount} цветов`
-      : i.size
-        ? ` · размер ${i.size}`
-        : '';
+    const variant = `${i.size ? ` · размер ${i.size}` : ''}${i.flowerCount ? ` · ${i.flowerCount} цветов` : ''}`;
 
     return `${index + 1}. ${i.name}${variant}\n   ${i.quantity} × ₪${formatMoney(i.price)} = ₪${formatMoney(i.lineTotal)}`;
   });
@@ -2299,7 +2279,7 @@ app.get('/admin', adminAuth, async (req, res) => {
 
         <div class="item">
 
-          <strong>${escapeHtml(item.name)}</strong>
+          <strong>${escapeHtml(item.name)}${item.size ? ` · ${escapeHtml(item.size)}` : ''}${item.flowerCount ? ` · ${escapeHtml(item.flowerCount)} цветов` : ''}</strong>
 
           <span>
 

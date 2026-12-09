@@ -4645,3 +4645,7 @@ html[dir="rtl"] .catalog-back > span:first-child, html[dir="rtl"] .catalog-all-l
 .checkout-form .recipient-checkbox { display:flex; align-items:center; gap:9px; cursor:pointer; }
 .checkout-form .recipient-checkbox input { width:18px; height:18px; min-height:0; padding:0; flex:0 0 18px; accent-color:var(--ink); }
 .checkout-recipient .checkout-group-title { margin:0; }
+
+.product-size-options button .size-flower-count { font-size: 11px; opacity: 1; line-height: 1.35; }
+.product-size-options button .size-price { font-size: 11px; line-height: 1.35; }
+.product-fixed-count { font-size: 12px; margin: 8px 0; }

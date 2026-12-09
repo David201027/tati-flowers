@@ -781,21 +781,20 @@
     <ul style="display: flex; gap: 10px;">
       <li><a href="https://wa.me/972533765855" target="_blank" rel="noopener noreferrer">WhatsApp</a></li>
       <li>·</li>
-      <li><a href="https://www.instagram.com/tati_flowers.il?utm_source=ig_web_button_share_sheet&srtk=ZDNlZDc0MzIxNw=="
-          target="_blank" rel="noopener noreferrer">Instagram</a></li>
+      <li><a href="https://www.instagram.com/tati_flowers.il?utm_source=ig_web_button_share_sheet&srtk=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer">Instagram</a></li>
     </ul>
 
 
 
-    <a href="https://maps.app.goo.gl/xzUX94hTXFVKZniR8" target="_blank" rel="noopener noreferrer" data-i18n="openMap">
+      <a href="https://maps.app.goo.gl/xzUX94hTXFVKZniR8" target="_blank" rel="noopener noreferrer" data-i18n="openMap">
 
 
 
-      Открыть в Google Maps
+        Открыть в Google Maps
 
 
 
-    </a>
+      </a>
 
 
 
@@ -1279,12 +1278,6 @@
         <p class="product-pot-note" id="productPotNote" data-i18n="potNote" hidden></p>
 
 
-        <p class="product-pot-note" id="productPotNote" data-i18n="potNote" hidden>
-          Обратите внимание: внешний вид и цвет горшка могут отличаться от представленного на фото в зависимости от
-          наличия.
-        </p>
-
-
 
         <p class="product-availability-note" id="productAvailabilityNote" data-i18n="availabilityNote">
 
@@ -1320,7 +1313,8 @@
 
 
 
-              <small id="productSizeS"></small>
+              <small class="size-flower-count" hidden></small>
+              <small class="size-price" id="productSizeS"></small>
 
 
 
@@ -1340,7 +1334,8 @@
 
 
 
-              <small id="productSizeM"></small>
+              <small class="size-flower-count" hidden></small>
+              <small class="size-price" id="productSizeM"></small>
 
 
 
@@ -1360,7 +1355,8 @@
 
 
 
-              <small id="productSizeL"></small>
+              <small class="size-flower-count" hidden></small>
+              <small class="size-price" id="productSizeL"></small>
 
 
 
@@ -1380,81 +1376,7 @@
 
 
 
-        <div class="product-flower-count" id="productFlowerCount" hidden>
-
-
-
-          <p class="product-option-title" data-i18n="chooseFlowerCount">
-
-
-
-            Количество цветов
-
-
-
-          </p>
-
-
-
-
-
-
-
-          <div class="flower-count-value">
-
-
-
-            <strong id="flowerCountValue">169</strong>
-
-
-
-            <span data-i18n="flowersLabel">цветов</span>
-
-
-
-          </div>
-
-
-
-
-
-
-
-          <div class="flower-count-controls">
-
-
-
-            <button id="flowerCountMinus" type="button">−</button>
-
-
-
-
-
-
-
-            <input id="flowerCountRange" type="range" min="1" max="300" value="169" step="1">
-
-
-
-
-
-
-
-            <button id="flowerCountPlus" type="button">+</button>
-
-
-
-          </div>
-
-
-
-        </div>
-
-
-
-
-
-
+        <p id="productFixedCount" class="product-fixed-count" hidden></p>
 
         <strong class="product-modal-price" id="productModalPrice"></strong>
 
