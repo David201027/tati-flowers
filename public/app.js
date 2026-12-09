@@ -271,7 +271,7 @@ const I18N = {
 
     chooseFlowerCount: 'מספר פרחים',
 
-    flowersLabel: 'פרחים',
+    flowersLabel: 'גבעולים',
 
 
     seoDeliveryTitle: 'פרחים טריים ומתנות עם משלוח בתל אביב וגוש דן',
@@ -592,7 +592,7 @@ const I18N = {
 
     chooseFlowerCount: 'Number of flowers',
 
-    flowersLabel: 'flowers',
+    flowersLabel: 'stems',
 
     seoDeliveryTitle: 'Fresh flowers and gifts with delivery in Tel Aviv and Central Israel',
     seoDeliveryIntro1: 'Want to congratulate someone, send a surprise or order flowers for today? TATI Flowers is based in Tel Aviv and delivers fresh bouquets and floral arrangements across Tel Aviv and Central Israel.',
@@ -911,7 +911,7 @@ const I18N = {
 
     chooseFlowerCount: 'Количество цветов',
 
-    flowersLabel: 'цветов',
+    flowersLabel: 'веток',
 
     seoDeliveryTitle: 'Свежие цветы и подарки с доставкой по Тель-Авиву и Центральному Израилю',
     seoDeliveryIntro1: 'Хотите поздравить близкого человека, сделать сюрприз или отправить цветы прямо сегодня? TATI Flowers находится в Тель-Авиве и доставляет свежие букеты и композиции по Тель-Авиву и Центральному Израилю.',
@@ -1105,7 +1105,7 @@ const I18N = {
     chooseSize: 'Оберіть розмір',
 
     chooseFlowerCount: 'Кількість квітів',
-    flowersLabel: 'квітів',
+    flowersLabel: 'гілок',
 
     seoDeliveryTitle: 'Свіжі квіти та подарунки з доставкою по Тель-Авіву та Центральному Ізраїлю',
     seoDeliveryIntro1: 'Хочете привітати близьку людину, зробити сюрприз або надіслати квіти вже сьогодні? TATI Flowers знаходиться в Тель-Авіві та доставляє свіжі букети й композиції по Тель-Авіву та Центральному Ізраїлю.',
@@ -1426,7 +1426,7 @@ const I18N = {
 
     chooseFlowerCount: 'Nombre de fleurs',
 
-    flowersLabel: 'fleurs',
+    flowersLabel: 'tiges',
 
 
     seoDeliveryTitle: 'Fleurs fraîches et cadeaux livrés à Tel Aviv et dans le centre d’Israël',
@@ -1483,6 +1483,167 @@ const I18N = {
   }
 
 };
+
+const COUNT_UNIT_LABELS = {
+  "ru": {
+    "branch": [
+      "ветка",
+      "ветки",
+      "веток"
+    ],
+    "stem": [
+      "стебель",
+      "стебля",
+      "стеблей"
+    ],
+    "flower": [
+      "цветок",
+      "цветка",
+      "цветков"
+    ],
+    "rose": [
+      "роза",
+      "розы",
+      "роз"
+    ],
+    "tulip": [
+      "тюльпан",
+      "тюльпана",
+      "тюльпанов"
+    ],
+    "piece": [
+      "штука",
+      "штуки",
+      "штук"
+    ]
+  },
+  "uk": {
+    "branch": [
+      "гілка",
+      "гілки",
+      "гілок"
+    ],
+    "stem": [
+      "стебло",
+      "стебла",
+      "стебел"
+    ],
+    "flower": [
+      "квітка",
+      "квітки",
+      "квіток"
+    ],
+    "rose": [
+      "троянда",
+      "троянди",
+      "троянд"
+    ],
+    "tulip": [
+      "тюльпан",
+      "тюльпани",
+      "тюльпанів"
+    ],
+    "piece": [
+      "штука",
+      "штуки",
+      "штук"
+    ]
+  },
+  "en": {
+    "branch": [
+      "branch",
+      "branches"
+    ],
+    "stem": [
+      "stem",
+      "stems"
+    ],
+    "flower": [
+      "flower",
+      "flowers"
+    ],
+    "rose": [
+      "rose",
+      "roses"
+    ],
+    "tulip": [
+      "tulip",
+      "tulips"
+    ],
+    "piece": [
+      "piece",
+      "pieces"
+    ]
+  },
+  "fr": {
+    "branch": [
+      "branche",
+      "branches"
+    ],
+    "stem": [
+      "tige",
+      "tiges"
+    ],
+    "flower": [
+      "fleur",
+      "fleurs"
+    ],
+    "rose": [
+      "rose",
+      "roses"
+    ],
+    "tulip": [
+      "tulipe",
+      "tulipes"
+    ],
+    "piece": [
+      "pièce",
+      "pièces"
+    ]
+  },
+  "he": {
+    "branch": [
+      "ענף",
+      "ענפים"
+    ],
+    "stem": [
+      "גבעול",
+      "גבעולים"
+    ],
+    "flower": [
+      "פרח",
+      "פרחים"
+    ],
+    "rose": [
+      "ורד",
+      "ורדים"
+    ],
+    "tulip": [
+      "צבעוני",
+      "צבעונים"
+    ],
+    "piece": [
+      "יחידה",
+      "יחידות"
+    ]
+  }
+};
+
+function getCountUnitLabel(count, unit = 'stem', lang = 'ru') {
+  const n = Math.abs(Number(count));
+  const labels = COUNT_UNIT_LABELS[lang] || COUNT_UNIT_LABELS.en || COUNT_UNIT_LABELS.ru;
+  const key = String(unit || '').trim().toLowerCase();
+  const forms = Object.hasOwn(labels, key) ? labels[key] : labels.stem;
+  if (lang === 'ru' || lang === 'uk') {
+    const last = n % 10;
+    const lastTwo = n % 100;
+    if (lastTwo >= 11 && lastTwo <= 14) return forms[2];
+    if (last === 1) return forms[0];
+    if (last >= 2 && last <= 4) return forms[1];
+    return forms[2];
+  }
+  return forms[n === 1 ? 0 : 1];
+}
 
 
 
@@ -2955,7 +3116,7 @@ function renderCart() {
       : ''}
 
         ${b.selectedFlowerCount
-      ? `<div class="cart-item-size">${escapeHtml(b.selectedFlowerCount)} ${escapeHtml(t('flowersLabel'))}</div>`
+      ? `<div class="cart-item-size">${escapeHtml(b.selectedFlowerCount)} ${escapeHtml(getCountUnitLabel(b.selectedFlowerCount, b.countUnit, state.lang))}</div>`
       : ''}
 
         <p>${escapeHtml(b.displayDescription || t('defaultDescription'))}</p>
@@ -3777,14 +3938,14 @@ function openProductModal(id) {
   activeProductSize = defaultSize(product);
   activeFlowerCount = variantFlowerCount(product, activeProductSize);
   productFixedCount.hidden = Boolean(sizes.length || !activeFlowerCount);
-  productFixedCount.textContent = activeFlowerCount ? `${activeFlowerCount} ${t('flowersLabel')}` : '';
+  productFixedCount.textContent = activeFlowerCount ? `${activeFlowerCount} ${getCountUnitLabel(activeFlowerCount, product.countUnit, state.lang)}` : '';
   productSizes.querySelectorAll('[data-product-size]').forEach(button => {
     const size = button.dataset.productSize;
     button.hidden = !sizes.includes(size);
     button.classList.toggle('active', size === activeProductSize);
     button.setAttribute('aria-pressed', String(size === activeProductSize));
     const count = variantFlowerCount(product, size);
-    button.querySelector('.size-flower-count').textContent = count ? `${count} ${t('flowersLabel')}` : '';
+    button.querySelector('.size-flower-count').textContent = count ? `${count} ${getCountUnitLabel(count, product.countUnit, state.lang)}` : '';
     button.querySelector('.size-flower-count').hidden = !count;
     button.querySelector('.size-price').textContent = money(productPrice(product, size));
   });

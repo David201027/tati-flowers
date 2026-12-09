@@ -138,6 +138,172 @@ function parseSheetBoolean(value, defaultValue = false) {
 
 
 
+const COUNT_UNIT_LABELS = {
+  "ru": {
+    "branch": [
+      "ветка",
+      "ветки",
+      "веток"
+    ],
+    "stem": [
+      "стебель",
+      "стебля",
+      "стеблей"
+    ],
+    "flower": [
+      "цветок",
+      "цветка",
+      "цветков"
+    ],
+    "rose": [
+      "роза",
+      "розы",
+      "роз"
+    ],
+    "tulip": [
+      "тюльпан",
+      "тюльпана",
+      "тюльпанов"
+    ],
+    "piece": [
+      "штука",
+      "штуки",
+      "штук"
+    ]
+  },
+  "uk": {
+    "branch": [
+      "гілка",
+      "гілки",
+      "гілок"
+    ],
+    "stem": [
+      "стебло",
+      "стебла",
+      "стебел"
+    ],
+    "flower": [
+      "квітка",
+      "квітки",
+      "квіток"
+    ],
+    "rose": [
+      "троянда",
+      "троянди",
+      "троянд"
+    ],
+    "tulip": [
+      "тюльпан",
+      "тюльпани",
+      "тюльпанів"
+    ],
+    "piece": [
+      "штука",
+      "штуки",
+      "штук"
+    ]
+  },
+  "en": {
+    "branch": [
+      "branch",
+      "branches"
+    ],
+    "stem": [
+      "stem",
+      "stems"
+    ],
+    "flower": [
+      "flower",
+      "flowers"
+    ],
+    "rose": [
+      "rose",
+      "roses"
+    ],
+    "tulip": [
+      "tulip",
+      "tulips"
+    ],
+    "piece": [
+      "piece",
+      "pieces"
+    ]
+  },
+  "fr": {
+    "branch": [
+      "branche",
+      "branches"
+    ],
+    "stem": [
+      "tige",
+      "tiges"
+    ],
+    "flower": [
+      "fleur",
+      "fleurs"
+    ],
+    "rose": [
+      "rose",
+      "roses"
+    ],
+    "tulip": [
+      "tulipe",
+      "tulipes"
+    ],
+    "piece": [
+      "pièce",
+      "pièces"
+    ]
+  },
+  "he": {
+    "branch": [
+      "ענף",
+      "ענפים"
+    ],
+    "stem": [
+      "גבעול",
+      "גבעולים"
+    ],
+    "flower": [
+      "פרח",
+      "פרחים"
+    ],
+    "rose": [
+      "ורד",
+      "ורדים"
+    ],
+    "tulip": [
+      "צבעוני",
+      "צבעונים"
+    ],
+    "piece": [
+      "יחידה",
+      "יחידות"
+    ]
+  }
+};
+
+function getCountUnitLabel(count, unit = 'stem', lang = 'ru') {
+  const n = Math.abs(Number(count));
+  const labels = COUNT_UNIT_LABELS[lang] || COUNT_UNIT_LABELS.en || COUNT_UNIT_LABELS.ru;
+  const key = String(unit || '').trim().toLowerCase();
+  const forms = Object.hasOwn(labels, key) ? labels[key] : labels.stem;
+  if (lang === 'ru' || lang === 'uk') {
+    const last = n % 10;
+    const lastTwo = n % 100;
+    if (lastTwo >= 11 && lastTwo <= 14) return forms[2];
+    if (last === 1) return forms[0];
+    if (last >= 2 && last <= 4) return forms[1];
+    return forms[2];
+  }
+  return forms[n === 1 ? 0 : 1];
+}
+
+function normalizeCountUnit(value) {
+  const unit = String(value || "").trim().toLowerCase();
+  return Object.hasOwn(COUNT_UNIT_LABELS.ru, unit) ? unit : "stem";
+}
+
 function sanitizeProduct(row = {}) {
 
   const id = cleanText(row.id ?? row.ID, 80).toLowerCase().replace(/[^a-z0-9_-]+/g, '-').replace(/^-+|-+$/g, '');
@@ -189,6 +355,7 @@ function sanitizeProduct(row = {}) {
     priceS: positivePrice(row['price-s']),
     priceM: positivePrice(row['price-m']),
     priceL: positivePrice(row['price-l']),
+    countUnit: normalizeCountUnit(row['count-unit']),
     countS: positiveCount(row['count-s']),
     countM: positiveCount(row['count-m']),
     countL: positiveCount(row['count-l']),
@@ -1353,6 +1520,7 @@ async function normalizeCart(rawCart) {
       name: product.name,
       size: variant.size,
       flowerCount: variant.flowerCount,
+      countUnit: normalizeCountUnit(product.countUnit),
       price: variant.price,
       quantity,
       lineTotal: variant.price * quantity
@@ -1511,7 +1679,7 @@ function formatAdminDate(iso) {
 function formatOrderMessage(order, title = '🌸 Новый заказ TATI Flowers') {
 
   const lines = order.items.map((i, index) => {
-    const variant = `${i.size ? ` · размер ${i.size}` : ''}${i.flowerCount ? ` · ${i.flowerCount} цветов` : ''}`;
+    const variant = `${i.size ? ` · размер ${i.size}` : ''}${i.flowerCount ? ` · ${i.flowerCount} ${getCountUnitLabel(i.flowerCount, i.countUnit || "flower", "ru")}` : ''}`;
 
     return `${index + 1}. ${i.name}${variant}\n   ${i.quantity} × ₪${formatMoney(i.price)} = ₪${formatMoney(i.lineTotal)}`;
   });
@@ -2279,7 +2447,7 @@ app.get('/admin', adminAuth, async (req, res) => {
 
         <div class="item">
 
-          <strong>${escapeHtml(item.name)}${item.size ? ` · ${escapeHtml(item.size)}` : ''}${item.flowerCount ? ` · ${escapeHtml(item.flowerCount)} цветов` : ''}</strong>
+          <strong>${escapeHtml(item.name)}${item.size ? ` · ${escapeHtml(item.size)}` : ''}${item.flowerCount ? ` · ${escapeHtml(item.flowerCount)} ${escapeHtml(getCountUnitLabel(item.flowerCount, item.countUnit || "flower", "ru"))}` : ''}</strong>
 
           <span>
 
